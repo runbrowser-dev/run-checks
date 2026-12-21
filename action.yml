@@ -1,0 +1,49 @@
+name: Run browser checks
+description: Runs a RunBrowser suite against the deployed site and fails the job when a check does not hold.
+author: runbrowser
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  suite-id:
+    description: The suite to run, copied from its header on the Checks page of the RunBrowser dashboard.
+    required: true
+  api-key:
+    description: A RunBrowser API key. Pass it from a secret, never inline.
+    required: true
+  api-url:
+    description: Only needed for a self-hosted deployment.
+    required: false
+    default: https://api.runbrowser.dev
+  fail-on-check-failure:
+    description: Set to false to report results without failing the job.
+    required: false
+    default: 'true'
+  tunnel:
+    description: Open every check's pages through this tunnel instead of the one each check names. With start-tunnel, the name the started agent takes.
+    required: false
+  start-tunnel:
+    description: Set to true to start a tunnel agent in this job and run every check through it, so the checks test the app this job started, on localhost, before it is deployed.
+    required: false
+    default: 'false'
+  tunnel-allow:
+    description: With start-tunnel, the addresses the agent may open, comma separated, like localhost:3000. Everything this runner reaches when left out.
+    required: false
+  connect-url:
+    description: Where the tunnel agent is downloaded from and connects to. Only needed for a self-hosted deployment.
+    required: false
+    default: https://connect.runbrowser.dev
+outputs:
+  passed:
+    description: How many checks passed.
+  failed:
+    description: How many did not, changed pages nobody has approved included.
+  total:
+    description: How many checks produced a result.
+  pass-rate:
+    description: Whole percent.
+  needs-review:
+    description: How many changed pages are waiting for somebody to say whether that was meant.
+runs:
+  using: node24
+  main: index.js
