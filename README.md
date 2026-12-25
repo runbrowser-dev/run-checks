@@ -1,7 +1,8 @@
 # RunBrowser for GitHub Actions
 
-Runs a [RunBrowser](https://runbrowser.dev) suite against the deployed site and
-fails the job when a check does not hold. Every check runs even after one
+Runs your [RunBrowser](https://runbrowser.dev) regression tests before a release:
+against the site a job just deployed, or the app it just started. The job fails
+when a check does not hold. Every check runs even after one
 fails: how bad it is is what you decide a rollback on. The full guide is at
 [runbrowser.dev/docs/guide-github-actions](https://runbrowser.dev/docs/guide-github-actions).
 
@@ -21,15 +22,15 @@ Put it after the step that deploys, so it checks what you just shipped.
 | `api-key` | | A RunBrowser API key, from a secret. Runs from CI are on Starter and up |
 | `api-url` | `https://api.runbrowser.dev` | Only for a self-hosted deployment |
 | `fail-on-check-failure` | `true` | `false` reports failures as warnings and lets the job pass |
-| `start-tunnel` | `false` | `true` starts a tunnel agent in the job, so the checks open the app it started |
+| `start-tunnel` | `false` | `true` starts a tunnel agent in the job, so the checks open the app it started. On Team and up |
 | `tunnel-allow` | | With `start-tunnel`, what the agent may open, like `localhost:3000` |
-| `tunnel` | | A tunnel for every check of this run; with `start-tunnel`, the name it takes |
+| `tunnel` | | A tunnel for every check of this run, on Team and up; with `start-tunnel`, the name it takes |
 | `connect-url` | `https://connect.runbrowser.dev` | Only for a self-hosted deployment |
 
 ## Before it is deployed
 
-With `start-tunnel: true` the checks test the app this job started, before it
-goes anywhere:
+With `start-tunnel: true` (Team and up) the checks test the app this job
+started, before it goes anywhere:
 
 ```yaml
 - run: npm start &          # the app, on localhost:3000
