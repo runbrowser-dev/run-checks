@@ -179,6 +179,12 @@ test('a named tunnel is passed on to the run', async () => {
   assert.equal(api.seen[0].url, '/v1/suites/suite-1/run?tunnel=office')
 })
 
+test('the address of a preview is passed on to the run', async () => {
+  const api = await answering(200, result([{ name: 'Orders', status: 'passed' }]))
+  await act(api, { 'INPUT_BASE-URL': 'https://pr-7.example.com', INPUT_TUNNEL: 'office' })
+  assert.equal(api.seen[0].url, '/v1/suites/suite-1/run?tunnel=office&baseUrl=https%3A%2F%2Fpr-7.example.com')
+})
+
 test('start-tunnel starts an agent here, runs the suite through it, and stops it', async () => {
   const api = await servingAgent(FAKE_AGENT, 200, result([{ name: 'Orders', status: 'passed' }]))
   const r = await act(api, {

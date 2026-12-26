@@ -19,6 +19,9 @@ inputs:
     description: Set to false to report results without failing the job.
     required: false
     default: 'true'
+  base-url:
+    description: Where the site is this time, like https://pr-123.example.com, for the preview of a pull request. Left empty, each check opens its own address.
+    required: false
   tunnel:
     description: Open every check's pages through this tunnel instead of the one each check names. With start-tunnel, the name the started agent takes.
     required: false

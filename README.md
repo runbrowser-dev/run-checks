@@ -24,6 +24,7 @@ Put it after the step that deploys, so it checks what you just shipped.
 | `fail-on-check-failure` | `true` | `false` reports failures as warnings and lets the job pass |
 | `start-tunnel` | `false` | `true` starts a tunnel agent in the job, so the checks open the app it started. On Team and up |
 | `tunnel-allow` | | With `start-tunnel`, what the agent may open, like `localhost:3000` |
+| `base-url` | | Where the site is this time, like `https://pr-123.example.com`. Empty means each check's own address |
 | `tunnel` | | A tunnel for every check of this run, on Team and up; with `start-tunnel`, the name it takes |
 | `connect-url` | `https://connect.runbrowser.dev` | Only for a self-hosted deployment |
 

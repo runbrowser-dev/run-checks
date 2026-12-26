@@ -161,15 +161,16 @@ async function run() {
     tunnel = agent.name
   }
   try {
-    await runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, tunnel })
+    await runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, target: { tunnel, baseUrl: input('base-url') } })
   } finally {
     if (agent) agent.stop()
   }
 }
 
-async function runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, tunnel }) {
-  const through = tunnel ? `?tunnel=${encodeURIComponent(tunnel)}` : ''
-  const res = await post(`${apiUrl}/v1/suites/${encodeURIComponent(suiteId)}/run${through}`, apiKey)
+async function runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, target }) {
+  const url = new URL(`${apiUrl}/v1/suites/${encodeURIComponent(suiteId)}/run`)
+  for (const [name, value] of Object.entries(target)) if (value) url.searchParams.set(name, value)
+  const res = await post(url, apiKey)
   if (res.status < 200 || res.status >= 300) {
     // A 4xx here is a configuration problem (wrong key, wrong suite, an empty
     // suite) and none of them is made better by the job passing.
