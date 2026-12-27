@@ -89,14 +89,13 @@ test('a changed page nobody approved fails too, and says where to answer', async
   assert.match(r.output, /needs-review=1/)
 })
 
-test('below Team a changed page passes the job with a warning and where to answer', async () => {
-  const healed = { name: 'Checkout', status: 'healed', detail: 'the page changed', reviewUrl: 'https://app.example/heals/1' }
-  const body = result([healed])
-  body.run = { passed: 1, failed: 0, total: 1, passRate: 100 }
-  body.fixesNeedApproval = false
-  const r = await act(await answering(200, body))
-  assert.equal(r.code, 0)
-  assert.match(r.stdout, /::warning::\? Checkout — the page changed%0A  answer here: https:\/\/app.example\/heals\/1/)
+test('a price that changed is a failure, and says where to agree to it', async () => {
+  const api = await answering(200, result([
+    { name: 'Checkout', status: 'failed', detail: 'the total now reads "€19.90"', reviewUrl: 'https://app.example/heals/1' },
+  ]))
+  const r = await act(api)
+  assert.equal(r.code, 1)
+  assert.match(r.stdout, /::error::✗ Checkout — the total now reads "€19.90"%0A  answer here: https:\/\/app.example\/heals\/1/)
   assert.match(r.output, /needs-review=0/)
 })
 

@@ -60,10 +60,10 @@ step that wants to post them somewhere.
 A failed check shows on the run's summary page as an annotation with the step
 that broke and why. The job summary has a table of every check.
 
-On Team and up, a page that changed and that nobody has approved fails the job
-as well, and the annotation links to where somebody answers "real bug, or
-fine?". The fix is a click, not a commit. On Starter the same annotation is a
-warning and the job passes.
+A page that changed and that nobody has approved fails the job as well, and the
+annotation links to where somebody answers "real bug, or fine?". The fix is a
+click, not a commit. A value that changed on purpose, such as a price, is
+answered the same way.
 
 The call behind it is synchronous, so the step takes as long as the slowest few
 checks in the suite and there is nothing to poll. A suite that checked nothing
