@@ -177,11 +177,7 @@ async function runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, target })
     throw new Error(`RunBrowser answered ${res.status}: ${res.body}`)
   }
 
-  const { run: summary, cases, fixesNeedApproval } = JSON.parse(res.body)
-  // Approve-the-fix is Team and up. Below it a healed check counted as passed
-  // in the run, so it is a warning here rather than a failure; a server too
-  // old to say counts as approving, which is how it behaved.
-  const approving = fixesNeedApproval !== false
+  const { run: summary, cases } = JSON.parse(res.body)
   const rows = []
   for (const c of cases) {
     const line = `${MARKS[c.status] || '✗'} ${c.name}${c.detail ? ` — ${c.detail}` : ''}`
@@ -189,7 +185,6 @@ async function runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, target })
     // Failures are annotations, so they show on the run's summary page rather
     // than only in the raw log nobody scrolls to.
     if (c.status === 'passed') console.log(line)
-    else if (c.status === 'healed' && !approving) command('warning', annotated)
     else command('error', annotated)
     const what = c.reviewUrl ? `${c.detail || ''} [answer here](${c.reviewUrl})` : c.detail || ''
     rows.push(`| ${MARKS[c.status] || '✗'} | ${cell(c.name)} | ${cell(what)} |`)
@@ -199,7 +194,7 @@ async function runSuite({ suiteId, apiKey, apiUrl, failOnCheckFailure, target })
 
   // A changed page nobody has approved fails the job like anything else that
   // did not pass, but says so: the fix is a click, not a commit.
-  const waiting = approving ? cases.filter((c) => c.status === 'healed').length : 0
+  const waiting = cases.filter((c) => c.status === 'healed').length
   const broken = summary.failed - waiting
   const why = [
     broken > 0 && `${broken} check(s) failed`,
